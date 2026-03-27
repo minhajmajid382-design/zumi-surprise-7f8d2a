@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zumi & Mins</title>
+<meta charset="UTF-8">
+<style>
+body{font-family:Arial;text-align:center;background:#ffe6f0;margin:50px 0;}
+h1{color:#ff3366;font-size:28px;margin:10px 0;}
+h2{color:#ff3366;font-size:22px;margin:10px 0;}
+button{padding:8px 20px;font-size:16px;margin:5px;border:none;border-radius:8px;cursor:pointer;}
+.yes{background:#4CAF50;color:white;position:relative;z-index:2;}
+.no{background:#ff4d4d;color:white;position:absolute;left:100px;top:0;z-index:1;}
+.section{display:none;margin-top:20px;}
+#loveMessage{display:none;font-size:24px;color:#ff0066;margin-top:20px;position:relative;z-index:2;}
+</style>
+</head>
+<body>
+
+<h1>Zumi & Mins ❤️</h1>
+
+<div class="container" id="q1">
+  <h2>Will you be my wifey? 💍</h2>
+  <button class="yes" onclick="showSection('date1')">Yes</button>
+  <button class="no" id="no1">No</button>
+</div>
+
+<div class="container section" id="date1">
+  <h2>Will you go on a date with me? 🌹</h2>
+  <button class="yes" onclick="showSection('date2')">Yes</button>
+  <button class="no" id="no2">No</button>
+</div>
+
+<div class="container section" id="date2">
+  <h2>Will you come on a date tomorrow? 🥰</h2>
+  <button class="yes" onclick="showLove()">Yes</button>
+  <button class="no" id="no3">No</button>
+</div>
+
+<div class="container" id="loveMessage">
+  <h1>I Love You Zumi 🥹❤️</h1>
+</div>
+
+<script>
+function moveButton(btn){
+  btn.addEventListener("mouseover", function(){
+    let x=Math.random()*(window.innerWidth-80);
+    let y=Math.random()*(window.innerHeight-40);
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+  });
+}
+moveButton(document.getElementById("no1"));
+moveButton(document.getElementById("no2"));
+moveButton(document.getElementById("no3"));
+
+function showSection(id){ document.getElementById(id).style.display="block"; }
+function showLove(){ document.getElementById('date2').style.display='none'; document.getElementById('loveMessage').style.display='block'; }
+</script>
+
+</body>
+</html>
